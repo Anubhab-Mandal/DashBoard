@@ -1,0 +1,666 @@
+:root{
+    --base-clr:#1F2937;
+    --line-clr:#42434a;
+    --hover-clr:#222533;
+    --text-clr:#93a3af;
+    --accent-clr:#111827;
+    --secondary-text-clr:#b0b3c1;
+    --active-clr: #5e63ff; /* hover + active color */
+}
+
+*{
+    margin: 0;
+    padding: 0;;
+}
+
+html{
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.5rem;
+}
+
+body{
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--base-clr);
+    color: var(--text-clr);
+    display: grid;
+    grid-template-columns: auto 1fr;
+}
+
+img{
+    padding: 10px 20px;
+    height: 100%;
+    width: 150px;
+    max-width: 100%;
+    object-fit: cover;
+}
+
+.logo-divider {
+    width: calc(100% + 2em); /* extend through sidebar padding */
+    height: 1px;
+    background-color: var(--line-clr);
+    margin: 8px -1em 12px -1em; /* negative margin removes padding */
+}
+
+
+
+/* Scroll bar section */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;   /* prevents global scroll */
+}
+
+
+/* Sidebar scrolls independently */
+#sidebar {
+  /* height: 100vh; */
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  
+}
+
+/* Main scrolls independently */
+main {
+  height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: min(30px, 7%);
+}
+
+/* Scrollbar width */
+#sidebar::-webkit-scrollbar {
+    width: 7px;        /* change thickness */
+}
+
+/* Scrollbar track (background) */
+#sidebar::-webkit-scrollbar-track {
+    background: #3d3b5a78;   /* change track color */
+}
+
+/* Scrollbar thumb (the moving bar) */
+#sidebar::-webkit-scrollbar-thumb {
+    background: #5659b8;   /* <<< CHANGE THIS to your color */
+    border-radius: 10px;
+}
+
+
+.uppertext{
+    padding: 10px 20px;
+}
+
+#sidebar{
+    box-sizing: border-box;
+    height: 100%;
+    width: 250px;
+    padding: 5px 1em;
+    background-color: var(--base-clr);
+    border-right: 1px solid var(--line-clr);
+    
+
+    /* position: sticky; */
+    top: 0;
+    align-self: start;
+    transition: 300ms ease-in-out;
+    /* overflow: hidden; */
+    text-wrap: nowrap;
+
+}
+
+#sidebar.close{
+    width: 0px;
+    padding-left: 0;   /* ← IMPORTANT */
+    padding-right: 0;  /* ← IMPORTANT */
+}
+
+#sidebar ul{
+    list-style: none;
+}
+
+#sidebar > ul > li >:first-child{
+    display: flex;
+    justify-content: flex-end;
+    /* margin-bottom: 16px; */
+}
+
+/* Active item text + icon */
+#sidebar li.active,
+#sidebar li.active > a,
+#sidebar li.active > .dropdown-btn,
+#sidebar li.active .material-symbols-outlined,
+#sidebar .active {
+    color: var(--active-clr) !important; /* your purple accent */
+}
+
+/* HOVER – Text + Icon */
+#sidebar a:hover,
+#sidebar .dropdown-btn:hover {
+    color: var(--active-clr) !important;
+}
+
+#sidebar a:hover .material-symbols-outlined,
+#sidebar .dropdown-btn:hover .material-symbols-outlined {
+    color: var(--active-clr) !important;
+}
+
+#sidebar a, #sidebar .dropdown-btn, #sidebar .logo{
+    border-radius: .5rem;
+    padding: .65em;
+    text-decoration: none;
+    color: var(--text-clr);
+    display: flex;
+    align-items: center;
+    /* gap: 1em; */
+}
+
+.dropdown-btn{
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* .svg{
+    flex-shrink: 0;
+    fill: var(--text-clr);
+} */
+
+
+/* Sidebar row layout */
+#sidebar a,
+#sidebar .dropdown-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;      /* space between icon and label */
+    padding: .65em;
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text-clr);
+    text-decoration: none;
+    font: inherit;
+}
+
+/* Ensure the icon doesn't shrink and sits left */
+#sidebar a .svg,
+#sidebar .dropdown-btn .svg {
+    flex: 0 0 auto;    /* do not grow or shrink */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Label — allow it to take available space (works for both .text and plain span labels) */
+#sidebar .dropdown-btn > .text,
+#sidebar .dropdown-btn > span:not(.svg):not(.arrow),
+#sidebar a > span:not(.svg):not(.arrow) {
+    flex: 1 1 auto;     /* label takes remaining space */
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Arrow pinned to right */
+#sidebar .arrow {
+    width: 22px;
+    flex-shrink: 0;
+    text-align: right;
+    margin-left: auto;
+}
+
+.arrow {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    transition: transform 0.3s ease;
+    transform-origin: center;
+}
+
+
+
+
+
+/* Only text should grow, not icons or arrows */
+#sidebar a span:not(.svg):not(.arrow),
+#sidebar .dropdown-btn span:not(.svg):not(.arrow) {
+    flex-grow: 1;
+}
+
+
+#sidebar a:hover, #sidebar .dropdown-btn:hover{
+    background-color: var(--hover-clr);
+}
+
+#sidebar .sub-menu{
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: 300ms ease-in-out;
+}
+
+div{
+    overflow: hidden;
+}
+
+#sidebar .sub-menu.show{
+    grid-template-rows: 1fr;
+}
+
+.material-symbols-outlined{
+    transition: 600ms ease;
+}
+
+.rotate .arrow:last-child{
+    rotate: 180deg;
+}
+
+
+
+#sidebar .sub-menu{
+    padding-left: 1.8em;
+}
+
+
+#sidebar .sub-menu a,
+#sidebar .sub-menu .dropdown-btn {
+    padding: 6px;   /* smaller vertical padding */
+}
+
+#toggle-btn{
+    /* margin-left: auto; */
+    /* padding: 1em; */
+    border: none;
+    border-radius: .5em;
+    background: none;
+    cursor: pointer;
+    color: white;
+}
+
+
+
+
+/* MAIN AREA */
+main {
+    padding: 0px;
+    width: 100%;
+    background-color: var(--accent-clr);
+}
+
+
+
+/* Header styling */
+
+/* Highlight effect */
+.highlighted-header {
+  background-color: #5e63ff33;
+  border-bottom: 3px solid #5e63ff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Header sections */
+.header-left h1 {
+  font-size: 1.5rem;
+  color: #dbcece ;
+}
+
+.header-center {
+  display: flex;
+  flex: 1;
+  margin: 0 20px;
+  max-width: 500px;
+}
+
+.search-bar {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 6px 0 0 6px;
+  border: none;
+  outline: none;
+  background: none;
+  color: white;
+  border: 2px solid white; 
+  border-radius: 50px;
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
+
+}
+
+.search-bar::placeholder {
+  color: #cbd5e1;
+}
+
+.search-btn {
+  background: none;
+  border: none;
+  padding: 10px 15px;
+  /* border-radius: 0 6px 6px 0; */
+  cursor: pointer;
+  color: white;
+  border-radius: 50px ;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+  border: 2px solid white; 
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-right .icon span,
+.profile img {
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Dropdown styles */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background-color: #334155;
+  min-width: 200px;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  color: white;
+  z-index: 100;
+}
+
+.dropdown-content p {
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.dropdown-content p:hover {
+  background-color: #5e63ff33;
+  padding-left: 5px;
+}
+
+
+
+
+
+.language-selector select {
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    background: #334155;
+    color: white;
+    cursor: pointer;
+}
+
+.profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+/* Header */
+
+
+/* ================================
+   FIXED HEADER
+================================= */
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 250px; /* same width as sidebar */
+    transition: left 300ms;
+    right: 0;
+    height: 66px;
+
+    background: var(--base-clr);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    z-index: 2000;
+
+    border-bottom: 1px solid #1f2c3c;
+}
+
+/* Shift header when sidebar closes */
+#sidebar.close ~ .main-header {
+    left: 00px;  /* sidebar collapsed width */
+}
+
+
+
+.language {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.notification {
+    position: relative;
+}
+
+.notification .badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: red;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/* Profile */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.profile-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-text .name {
+    font-weight: bold;
+}
+
+.profile-text .status {
+    color: #7af586;
+    font-size: 12px;
+}
+
+
+/* =========================
+   MOBILE & ZOOM SIDEBAR FIX
+=========================== */
+
+#sidebar.show {
+    left: 0 !important;
+}
+
+/* Default hidden position for slide mode */
+@media (max-width: 1024px) {
+
+    #sidebar {
+        position: fixed;
+        top: 0;
+        left: -260px;   /* hidden off-screen */
+        width: 250px;
+        height: 100vh;
+        transition: left 0.3s ease;
+        z-index: 3000;
+    }
+
+    #sidebar.show {
+        left: 0;        /* visible when toggled */
+    }
+
+    .main-header {
+        left: 0 !important;
+    }
+}
+
+
+/* Zoomed desktop behaves like tablet */
+@media (max-width: 1250px) {
+    #sidebar {
+        position: fixed;
+        top: 0;
+        left: -260px;
+        width: 250px;
+        height: 100vh;
+        transition: left 0.3s ease;
+        z-index: 3000;
+    }
+
+    .main-header {
+        left: 0 !important;
+    }
+}
+
+
+
+/* Remove grid column when sidebar is fixed */
+@media (max-width: 1250px) {
+    body {
+        grid-template-columns: 1fr !important;
+    }
+    main {
+        margin-left: 0 !important;
+    }
+}
+
+
+
+
+
+
+
+    .container {
+        padding: 30px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    /* Header */
+    .top-header {
+        margin-top: 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .top-header h2 {
+        font-size: 26px;
+        color: #94a3b8;
+    }
+
+    .payslip-info {
+        text-align: end;
+        color: #cbd5e1;
+        font-size: 14px;
+        top: 0px;
+
+    }
+
+    /* Company Box */
+    .company-box {
+        margin-top: 20px;
+        background: var(--base-clr);
+        padding: 25px;
+        border-radius: 10px;
+    }
+
+    .company-logo {
+        font-size: 40px;
+        font-weight: bold;
+        color: var(--accent-clr);
+    }
+
+    /* Billing Address */
+    .billing-box {
+        background: var(--base-clr);
+        padding: 25px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    .billing-title {
+        font-size: 22px;
+        margin-bottom: 10px;
+        color: #cbd5e1;
+    }
+
+    .billing-details {
+        line-height: 26px;
+        color: #94a3b8;
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+        background: #142136;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    th {
+        text-align: left;
+        background: var(--base-clr);
+        color: #94a3b8;
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    td {
+        padding: 14px;
+        background: var(--base-clr);
+        color: #e2e8f0;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    .section-title {
+        margin-top: 30px;
+        font-size: 20px;
+        color: #cbd5e1;
+        font-weight: bold;
+    }

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Analytics</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="stylesheet" href="./CRM_Analytics.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <!-- SideBar -->
+    <nav id="sidebar">
+        <ul>
+            <li>
+                <img src="./svg/logo-white.98e027a5.svg" alt="">
+                <div class="logo-divider"></div>
+                <!-- <button id="toggle-btn">
+                    <span class="material-symbols-outlined svg">keyboard_arrow_right</span>
+                </button> -->
+            </li>
+
+            <!-- <li class="active">
+                <a href="index2.html">
+                    <span class="material-symbols-outlined svg">home</span>
+                    <span>Dashboard</span>
+                </a>
+            </li> -->
+
+            <div class="uppertext">M A I N</div>
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn ">
+                    <span class="material-symbols-outlined svg active">home</span>
+                    <span class="text active">Dashboards</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu ">
+                    <div>
+                        <li><a href="./index.html">— HRM Dashboard</a></li>
+                        <li><a href="./Employee_DashBoard.html">— Employee Dashboard</a></li>
+                        <li  class="active"><a href="./CRM_Analytics.html">— CRM Analytics</a></li>
+                    </div>
+                </ul>
+            </li>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn">
+                    <span class="material-symbols-outlined svg">account_child_invert</span>
+                    <span>HRM</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu">
+                    <div>
+                        <li><a href="#"  onclick="NotAvailable()">— Employee</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Employee Profile</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Designations</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Admin Attendance</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Employee Attendance</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Biometric Attendance</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Office Loan</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Personal Loan</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Employee leaves</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Admin leaves</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Holidays</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Time Sheet</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Schedule</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Overtime</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Warning</a></li>
+                    </div>
+                </ul>
+            </li>
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn">
+                    <span class="material-symbols-outlined svg">supervised_user_circle</span>
+                    <span>CRM</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu">
+                    <div>
+                        <li><a href="./CRM-Leads.html">— Leads</a></li>
+                        <li><a href="./CRM-DEALS.html">— Deals</a></li>
+                        <li><a href="./CRM-Setup.html">— CRM Setup</a></li>
+                    </div>
+                </ul>
+            </li>
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn">
+                    <span class="material-symbols-outlined svg">grid_view</span>
+                    <span>Apps</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu">
+                    <div>
+                        <li><a href="#"  onclick="NotAvailable()">— Chat</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Email Inbox</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Email Read</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Email Compose</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Contacts</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Calender</a></li>
+                    </div>
+                </ul>
+            </li>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn">
+                    <span class="material-symbols-outlined svg">account_balance_wallet</span>
+                    <span>Payroll</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu">
+                    <div>
+                        <li><a href="./Payroll_PayList.html">— Pay List</a></li>
+                        <li><a href="./Payroll_Payslip.html">— Payslip</a></li>
+                    </div>
+                </ul>
+            </li>
+
+            <li>
+                <a href="#" onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">campaign</span>
+                    <span>Expense</span>
+                </a>
+            </li>
+
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn">
+                    <span class="material-symbols-outlined svg">account_balance_wallet</span>
+                    <span>Company</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu">
+                    <div>
+                        <li><a href="#"  onclick="NotAvailable()">— Company List</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Company Details</a></li>
+                    </div>
+                </ul>
+            </li>
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn">
+                    <span class="material-symbols-outlined svg">account_balance_wallet</span>
+                    <span>Clients</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu">
+                    <div>
+                        <li><a href="./Client.html">— Clients</a></li>
+                        <li><a href="./Client_Details.html">— Clients Details</a></li>
+                    </div>
+                </ul>
+            </li>
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn">
+                    <span class="material-symbols-outlined svg">assignment</span>
+                    <span>Projects</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu">
+                    <div>
+                        <li><a href="#"  onclick="NotAvailable()">— Projects</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Projects Details</a></li>
+                        <li><a href="#"  onclick="NotAvailable()">— Projects Create</a></li>
+                    </div>
+                </ul>
+            </li>
+
+
+            <li>
+                <a href="#"  onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">pending_actions</span>
+                    <span>Activities</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#"  onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">co_present</span>
+                    <span>Training</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#"  onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">group_remove</span>
+                    <span>Resignation</span>
+                </a>
+            </li>
+            <li>
+                <a href="#"  onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">stat_2</span>
+                    <span>Promotion</span>
+                </a>
+            </li>
+            <li>
+                <a href="#"  onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">rewarded_ads</span>
+                    <span>Award</span>
+                </a>
+            </li>
+            <li>
+                <a href="#"  onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">groups</span>
+                    <span>Meeting</span>
+                </a>
+            </li>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn">
+                    <span class="material-symbols-outlined svg">confirmation_number</span>
+                    <span>Tickets</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— Tickets List</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Tickets Reply</a></li>
+                    </div>
+                </ul>
+            </li>
+
+
+            <li>
+                <a href="#"  onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">sync_alt</span>
+                    <span>Transfer</span>
+                </a>
+            </li>
+            <li>
+                <a href="#"  onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">odt</span>
+                    <span>Termination</span>
+                </a>
+            </li>
+            <li>
+                <a href="#"  onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">assignment</span>
+                    <span>Document</span>
+                </a>
+            </li>
+            <li>
+                <a href="#"  onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">campaign</span>
+                    <span>Announcement</span>
+                </a>
+            </li>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn">
+                    <span class="material-symbols-outlined svg">payments</span>
+                    <span>Invoice</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— Invoice Create</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Invoice Preview</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Invoice Edit</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Invoice List</a></li>
+                    </div>
+                </ul>
+            </li>
+
+
+            <div class="uppertext">P A G E S</div>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn ">
+                    <span class="material-symbols-outlined svg">key</span>
+                    <span class="text">Authentication</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu ">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— Sign In</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Sign Up</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Reset Password</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Forgot Password</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Coming Soon</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Under Maintenance</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Offline</a></li>
+                    </div>
+                </ul>
+            </li>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn ">
+                    <span class="material-symbols-outlined svg">error</span>
+                    <span class="text">Error</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu ">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— 404 Page</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— 404 Page 2</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— 500 Page</a></li>
+                    </div>
+                </ul>
+            </li>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn ">
+                    <span class="material-symbols-outlined svg">content_copy</span>
+                    <span class="text">Pages</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu ">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— Search</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Faq</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Terms and Conditions</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Blank Page</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Blog</a></li>
+                    </div>
+                </ul>
+            </li>
+
+
+            <div class="uppertext">G E N E R A L</div>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn ">
+                    <span class="material-symbols-outlined svg">note_stack</span>
+                    <span class="text">Forms</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu ">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— Form Style</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Form Basic Input</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Forms Input Groups</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Form Editors</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Time & Datepicker</a></li>
+                    </div>
+                </ul>
+            </li>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn ">
+                    <span class="material-symbols-outlined svg">content_copy</span>
+                    <span class="text">Base UI</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu ">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— Alert</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Badge</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Buttons</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Breadcrumb</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Template Color</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Avatars</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Progress Bar</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Modal</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Popover</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Snackbar</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Accordions</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Navs Tabs</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Dropdown</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Tooltip</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Video</a></li>
+                    </div>
+                </ul>
+            </li>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn ">
+                    <span class="material-symbols-outlined svg">nest_found_savings</span>
+                    <span class="text">Advanced UI</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu ">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— Rating</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Dropzone</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Swiper</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Ribbons</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Pagination</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Steps</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Range Slider</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Team</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Timeline</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Grid</a></li>
+                    </div>
+                </ul>
+            </li>
+
+
+
+
+            <div class="uppertext">I C O N S</div>
+
+            <li>
+                <a href="#" onclick="NotAvailable()">
+                    <span class="material-symbols-outlined svg">multimodal_hand_eye</span>
+                    <span>Icomoon</span>
+                </a>
+            </li>
+
+
+            <div class="uppertext">TABLES & CHARTS</div>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn ">
+                    <span class="material-symbols-outlined svg">pause</span>
+                    <span class="text">Tables</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu ">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— Table Basic</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Table Database</a></li>
+                    </div>
+                </ul>
+            </li>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn ">
+                    <span class="material-symbols-outlined svg">category</span>
+                    <span class="text">Charts</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu ">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— Apex Charts</a></li>
+                    </div>
+                </ul>
+            </li>
+
+            <div class="uppertext">M U L T I L E V E L</div>
+
+            <li>
+                <button onclick="toggleSubmenu(this)" class="dropdown-btn ">
+                    <span class="material-symbols-outlined svg">arrow_downward</span>
+                    <span class="text">Multilevel Menu</span>
+                    <span class="material-symbols-outlined arrow">keyboard_arrow_down</span>
+                </button>
+                <ul class="sub-menu ">
+                    <div>
+                        <li><a href="#" onclick="NotAvailable()">— Level-1.0</a></li>
+                        <li><a href="#" onclick="NotAvailable()">— Level-2.0</a></li>
+
+                    </div>
+                </ul>
+            </li>
+
+
+        </ul>
+    </nav>
+
+
+    <!-- Header -->
+    <header class="main-header highlighted-header">
+        <button onclick="toggleSidebar()" id="toggle-btn">
+            <span class="material-symbols-outlined svg">keyboard_arrow_right</span>
+        </button>
+        <div class="header-left">
+            <h1>Hello, Thomson</h1>
+        </div>
+        <div class="header-center">
+            <input type="text" placeholder="Search..." class="search-bar">
+            <button class="search-btn">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+        </div>
+        <div class="header-right">
+            <!-- Mail -->
+            <div class="icon dropdown">
+                <span class="material-symbols-outlined">mail</span>
+                <div class="dropdown-content">
+                    <p>Mail 1: Welcome!</p>
+                    <p>Mail 2: New Update</p>
+                    <p>Mail 3: Meeting at 3 PM</p>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="icon dropdown">
+                <span class="material-symbols-outlined">notifications</span>
+                <div class="dropdown-content">
+                    <p>Notification 1: Your task is due</p>
+                    <p>Notification 2: New comment on post</p>
+                    <p>Notification 3: Friend request</p>
+                </div>
+            </div>
+
+            <!-- Language selector -->
+            <div class="language-selector">
+                <select>
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="fr">FR</option>
+                </select>
+            </div>
+
+            <!-- Profile -->
+            <div class="profile dropdown">
+                <img src="./images/spider-man-logo-red-background2-5k-8k-7680x4320-7214.png" alt="profile">
+                <div class="dropdown-content">
+                    <p>View Profile</p>
+                    <p>Settings</p>
+                    <p>Logout</p>
+                </div>
+            </div>
+
+            <!-- Logout -->
+            <div class="icon dropdown">
+                <a href="#" onclick="cnfrm()">
+                    <span class="material-symbols-outlined"> logout</span> 
+                </a>
+            </div>
+        </div>
+
+
+        </div>
+    </header>
+
+    <!-- Main -->
+     <main>
+<div class="container">
+
+        <!-- Sales Overview -->
+<div class="box">
+    <h2>Sales Overview</h2>
+    <canvas id="salesChart"></canvas>
+</div>
+
+<!-- Stats Row -->
+<div class="grid">
+    <div class="card">
+        <h3>Total Orders</h3>
+        <p>$84.00K <span class="up">+17.5%</span></p>
+    </div>
+
+    <div class="card">
+        <h3>Product Views</h3>
+        <p>3.00M <span class="up">↑12.15%</span></p>
+    </div>
+
+    <div class="card">
+        <h3>Total Customers</h3>
+        <p>12.00K <span class="up">↑5.15%</span></p>
+    </div>
+
+    <div class="card">
+        <h3>Total Income</h3>
+        <p>$59.00K <span class="down">↓5.5%</span></p>
+    </div>
+</div>
+
+<!-- Customer Satisfaction & Deals Stats & Calendar -->
+<div class="grid">
+
+    <!-- Customer Satisfaction -->
+    <div class="box">
+        <h2>Customer Satisfaction</h2>
+        <canvas id="satisfactionChart"></canvas>
+    </div>
+
+    <!-- Deals Statistics -->
+    <div class="box">
+        <h2>Deals Statistics</h2>
+        <canvas id="dealsChart"></canvas>
+    </div>
+
+    <!-- Calendar -->
+    <div class="box calendar">
+        <h2>Monthly Calendar</h2>
+        <table>
+            <tr>
+                <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th>
+                <th>Thu</th><th>Fri</th><th>Sat</th>
+            </tr>
+            <tr>
+                <td></td><td></td><td class="highlight">1</td><td>2</td><td>3</td><td>4</td><td>5</td>
+            </tr>
+            <tr>
+                <td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td>
+            </tr>
+            <tr>
+                <td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td>
+            </tr>
+            <tr>
+                <td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td>
+            </tr>
+            <tr>
+                <td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td>
+            </tr>
+        </table>
+    </div>
+</div>
+</div>
+
+
+
+     </main>
+
+
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+     <script>
+/* Sales Overview */
+new Chart(document.getElementById('salesChart'), {
+    type: 'line',
+    data: {
+        labels: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+        datasets: [{
+            label: "Monthly Sales",
+            data: [1200,1500,1800,1600,2000,2400,2300,2500,2700,3000,3200,3500],
+            borderColor: "#38bdf8",
+            backgroundColor: "rgba(56,189,248,0.3)",
+            tension: 0.3,
+            fill: true
+        }]
+    },
+    options:{
+        responsive:true,
+        plugins:{ legend:{ labels:{ color:"white" } } },
+        scales:{
+            x:{ ticks:{ color:"white" }, grid:{ color:"#334155" }},
+            y:{ ticks:{ color:"white" }, grid:{ color:"#334155" }},
+        }
+    }
+});
+
+/* Customer Satisfaction (Doughnut Circle) */
+new Chart(document.getElementById('satisfactionChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ["Satisfied", "Neutral", "Unsatisfied"],
+        datasets: [{
+            data: [75, 15, 10],
+            backgroundColor: ["#22c55e", "#facc15", "#ef4444"]
+        }]
+    },
+    options:{
+        plugins:{
+            legend:{ labels:{ color:"white" } }
+        }
+    }
+});
+
+/* Deals Statistics (Bar Chart) */
+new Chart(document.getElementById('dealsChart'), {
+    type: 'bar',
+    data: {
+        labels: ["Closed", "In Progress", "Lost"],
+        datasets: [{
+            label: "Deals",
+            data: [45, 30, 12],
+            backgroundColor: ["#22c55e", "#38bdf8", "#ef4444"]
+        }]
+    },
+    options:{
+        plugins:{
+            legend:{ labels:{ color:"white" } }
+        },
+        scales:{
+            x:{ ticks:{ color:"white" }, grid:{ color:"#334155" }},
+            y:{ ticks:{ color:"white" }, grid:{ color:"#334155" }},
+        }
+    }
+});
+</script>
+</body>
+</html>
